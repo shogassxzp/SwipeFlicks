@@ -1,5 +1,5 @@
 //
-//  ConnectToRoom.swift
+//  sourcecode.swift
 //  NoNamePrjx
 //
 //  Created by Игнат Рогачевич on 3.04.26.
@@ -14,6 +14,7 @@ struct JoinRoomScreen: View {
         code.count == 6 && containsOnlyAllowedCharacters(code)
     }
 
+    private var mockRoomService = MockRoomService()
     var body: some View {
         AppBackground {
             VStack(alignment: .center, spacing: 16) {
@@ -50,7 +51,14 @@ struct JoinRoomScreen: View {
                 Spacer()
 
                 Button {
-                    print("Код прошёл валидацию")
+                    Task {
+                        do {
+                           let room = try await mockRoomService.joinRoom(code: code, userId: "guest_1")
+                            print(room.code, room.status.rawValue)
+                        } catch {
+                            print("Ошибка поиска комнаты", error)
+                        }
+                    }
                 } label: {
                     PrimaryButtonLabel(title: "Let's choose", systemImage: "play.fill")
                 }
