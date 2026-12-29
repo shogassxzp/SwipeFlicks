@@ -10,6 +10,9 @@ import SwiftUI
 struct JoinRoomScreen: View {
     @State private var code: String = ""
     @FocusState var isTextFieldFocused: Bool
+    private var isCodeValid: Bool {
+        code.count == 6 && containsOnlyAllowedCharacters(code)
+    }
 
     var body: some View {
         AppBackground {
@@ -46,9 +49,13 @@ struct JoinRoomScreen: View {
 
                 Spacer()
 
-                Button(action: {}) {
+                Button {
+                    print("Код прошёл валидацию")
+                } label: {
                     PrimaryButtonLabel(title: "Let's choose", systemImage: "play.fill")
                 }
+                .disabled(!isCodeValid)
+                .opacity(isCodeValid ? 1 : 0.4)
                 .padding(.horizontal)
             }
         }
@@ -60,9 +67,18 @@ struct JoinRoomScreen: View {
         code = ""
     }
 
+    private func containsOnlyAllowedCharacters(_ code: String) -> Bool {
+        let allowed = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+        for character in code {
+            if !allowed.contains(character) {
+                return false
+            }
+        }
+        return true
+    }
+
     private func hideKeyboard() {
-        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder),
-                                        to: nil, from: nil, for: nil)
+        isTextFieldFocused = false
     }
 }
 
