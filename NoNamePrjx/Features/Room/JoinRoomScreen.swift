@@ -1,14 +1,8 @@
-//
-//  sourcecode.swift
-//  NoNamePrjx
-//
-//  Created by Игнат Рогачевич on 3.04.26.
-//
-
 import SwiftUI
 
 struct JoinRoomScreen: View {
     @State private var code: String = ""
+    @State private var isLoading: Bool = false
     @FocusState var isTextFieldFocused: Bool
     private var isCodeValid: Bool {
         code.count == 6 && containsOnlyAllowedCharacters(code)
@@ -40,6 +34,7 @@ struct JoinRoomScreen: View {
                     .buttonStyle(.plain)
                     .padding(.trailing)
                 }
+                .disabled(isLoading)
                 .background(AppColors.surface)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
                 .overlay(
@@ -51,18 +46,19 @@ struct JoinRoomScreen: View {
                 Spacer()
 
                 Button {
-                    Task {
+                    isLoading = true
+                    Task { defer { isLoading = false }
                         do {
-                           let room = try await mockRoomService.joinRoom(code: code, userId: "guest_1")
+                            let room = try await mockRoomService.joinRoom(code: code, userId: "guest_1")
                             print(room.code, room.status.rawValue)
                         } catch {
                             print("Ошибка поиска комнаты", error)
                         }
                     }
                 } label: {
-                    PrimaryButtonLabel(title: "Let's choose", systemImage: "play.fill")
+                    PrimaryButtonLabel(title: "Let's choose", systemImage: "play.fill", isLoading: isLoading)
                 }
-                .disabled(!isCodeValid)
+                .disabled(!isCodeValid || isLoading)
                 .opacity(isCodeValid ? 1 : 0.4)
                 .padding(.horizontal)
             }

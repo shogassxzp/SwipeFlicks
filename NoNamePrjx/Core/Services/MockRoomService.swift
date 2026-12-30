@@ -14,7 +14,13 @@ struct MockRoomService: RoomService {
     }
 
     func joinRoom(code: String, userId: String) async throws -> Room {
-        Room(
+        try await Task.sleep(for: .seconds(3))
+
+        if code == "ERR222" {
+            throw URLError(.notConnectedToInternet)
+        }
+
+        return Room(
             id: code,
             code: code,
             creatorId: "mock-host",
@@ -38,6 +44,6 @@ struct MockRoomService: RoomService {
     }
 
     static func makeRoomCode() -> String {
-        String((0..<6).map { _ in "ABCDEFGHJKLMNPQRSTUVWXYZ23456789".randomElement()! })
+        String((0 ..< 6).map { _ in "ABCDEFGHJKLMNPQRSTUVWXYZ23456789".randomElement()! })
     }
 }
