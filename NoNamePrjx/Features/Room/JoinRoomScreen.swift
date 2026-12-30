@@ -64,7 +64,7 @@ struct JoinRoomScreen: View {
                         }
                     }
                 } label: {
-                    PrimaryButtonLabel(title: "Let's choose", systemImage: "play.fill", isLoading: isLoading)
+                    PrimaryButtonLabel(title: "Connect to room", systemImage: "play.fill", isLoading: isLoading)
                 }
                 .disabled(!isCodeValid || isLoading)
                 .opacity(isCodeValid ? 1 : 0.4)
