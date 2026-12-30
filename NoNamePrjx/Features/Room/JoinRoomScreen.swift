@@ -1,16 +1,15 @@
-//
-//  ConnectToRoom.swift
-//  NoNamePrjx
-//
-//  Created by Игнат Рогачевич on 3.04.26.
-//
-
 import SwiftUI
 
 struct JoinRoomScreen: View {
     @State private var code: String = ""
+    @State private var isLoading: Bool = false
+    @State private var errorMessage: String? = nil
     @FocusState var isTextFieldFocused: Bool
+    private var isCodeValid: Bool {
+        code.count == 6 && containsOnlyAllowedCharacters(code)
+    }
 
+    private var mockRoomService = MockRoomService()
     var body: some View {
         AppBackground {
             VStack(alignment: .center, spacing: 16) {
@@ -36,6 +35,7 @@ struct JoinRoomScreen: View {
                     .buttonStyle(.plain)
                     .padding(.trailing)
                 }
+                .disabled(isLoading)
                 .background(AppColors.surface)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
                 .overlay(
@@ -45,10 +45,29 @@ struct JoinRoomScreen: View {
                 .frame(maxWidth: 260)
 
                 Spacer()
-
-                Button(action: {}) {
-                    PrimaryButtonLabel(title: "Let's choose", systemImage: "play.fill")
+                if let error = errorMessage {
+                    Text(error)
+                        .foregroundStyle(.red)
+                        .font(.footnote)
+                        .padding(.horizontal)
                 }
+                Button {
+                    errorMessage = nil
+                    isLoading = true
+                    Task { defer { isLoading = false }
+                        do {
+                            let room = try await mockRoomService.joinRoom(code: code, userId: "guest_1")
+                            print(room.code, room.status.rawValue)
+                        } catch {
+                            errorMessage = "Couldn't join the room. Check your connection and try again."
+                            print("Ошибка поиска комнаты", error)
+                        }
+                    }
+                } label: {
+                    PrimaryButtonLabel(title: "Let's choose", systemImage: "play.fill", isLoading: isLoading)
+                }
+                .disabled(!isCodeValid || isLoading)
+                .opacity(isCodeValid ? 1 : 0.4)
                 .padding(.horizontal)
             }
         }
@@ -60,9 +79,18 @@ struct JoinRoomScreen: View {
         code = ""
     }
 
+    private func containsOnlyAllowedCharacters(_ code: String) -> Bool {
+        let allowed = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+        for character in code {
+            if !allowed.contains(character) {
+                return false
+            }
+        }
+        return true
+    }
+
     private func hideKeyboard() {
-        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder),
-                                        to: nil, from: nil, for: nil)
+        isTextFieldFocused = false
     }
 }
 
