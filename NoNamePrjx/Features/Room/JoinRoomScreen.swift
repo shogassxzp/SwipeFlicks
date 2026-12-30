@@ -3,6 +3,7 @@ import SwiftUI
 struct JoinRoomScreen: View {
     @State private var code: String = ""
     @State private var isLoading: Bool = false
+    @State private var errorMessage: String? = nil
     @FocusState var isTextFieldFocused: Bool
     private var isCodeValid: Bool {
         code.count == 6 && containsOnlyAllowedCharacters(code)
@@ -44,14 +45,21 @@ struct JoinRoomScreen: View {
                 .frame(maxWidth: 260)
 
                 Spacer()
-
+                if let error = errorMessage {
+                    Text(error)
+                        .foregroundStyle(.red)
+                        .font(.footnote)
+                        .padding(.horizontal)
+                }
                 Button {
+                    errorMessage = nil
                     isLoading = true
                     Task { defer { isLoading = false }
                         do {
                             let room = try await mockRoomService.joinRoom(code: code, userId: "guest_1")
                             print(room.code, room.status.rawValue)
                         } catch {
+                            errorMessage = "Couldn't join the room. Check your connection and try again."
                             print("Ошибка поиска комнаты", error)
                         }
                     }
