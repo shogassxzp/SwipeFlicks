@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct PrimaryButtonLabel: View {
+struct PrimaryButton: View {
     let title: String
     let systemImage: String
     var isLoading: Bool = false
@@ -23,37 +23,32 @@ struct PrimaryButtonLabel: View {
                 .fill(
                     LinearGradient(
                         colors: [
-                            Color.white.opacity(0.1),
-                            AppColors.accent.opacity(0.09),
-                            AppColors.accent.opacity(0.22),
+                            Color.white.opacity(0.09),
+                            AppColors.accent.opacity(0.08),
+                            AppColors.accent.opacity(0.22)
                         ],
-                        startPoint: .top,
-                        endPoint: .bottom
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
                     )
                 )
-        }
-        .overlay {
-            RoundedRectangle(cornerRadius: 18)
                 .strokeBorder(
                     LinearGradient(
                         colors: [
-                            Color.white.opacity(0.65),
-                            AppColors.accent.opacity(0.55),
-                            Color.white.opacity(0.4),
-                            AppColors.accent.opacity(0.90),
+                            Color.white.opacity(0.35),
+                            AppColors.accent.opacity(0.24),
+                            AppColors.accent.opacity(0.6)
                         ],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     ),
                     lineWidth: 1
                 )
-                .shadow(color: AppColors.accent.opacity(0.4), radius: 8)
         }
-        .overlay { if isLoading {
-            ProgressView()
-                .tint(AppColors.accent)
-                .shadow(color: .white.opacity(0.8), radius: 2)
-        }
+        .overlay {
+            if isLoading {
+                ProgressView()
+                    .tint(AppColors.accent)
+            }
         }
     }
 }
@@ -61,11 +56,11 @@ struct PrimaryButtonLabel: View {
 #Preview("Emerald Glass") {
     AppBackground {
         VStack(spacing: 28) {
-            PrimaryButtonLabel(
+            PrimaryButton(
                 title: "Start voting",
                 systemImage: "play.fill"
             )
-            PrimaryButtonLabel(
+            PrimaryButton(
                 title: "Start voting",
                 systemImage: "play.fill",
                 isLoading: true

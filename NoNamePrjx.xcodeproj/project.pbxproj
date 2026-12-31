@@ -31,6 +31,7 @@
 		1FFE8F803004086200B9DF60 /* MediaType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FFE8F7F3004086200B9DF60 /* MediaType.swift */; };
 		1FFE8F823004089A00B9DF60 /* MediaItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FFE8F813004089A00B9DF60 /* MediaItem.swift */; };
 		1FFE8F843004092000B9DF60 /* Room.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FFE8F833004092000B9DF60 /* Room.swift */; };
+		297C811F30E645C70035907E /* SecondaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 297C811E30E645C70035907E /* SecondaryButton.swift */; };
 		29A60E7B30E5000A0006143D /* Participant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A60E7A30E5000A0006143D /* Participant.swift */; };
 		29A60E7D30E500560006143D /* RoomLobbyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A60E7C30E500560006143D /* RoomLobbyScreen.swift */; };
 /* End PBXBuildFile section */
@@ -61,6 +62,7 @@
 		1FFE8F7F3004086200B9DF60 /* MediaType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaType.swift; sourceTree = "<group>"; };
 		1FFE8F813004089A00B9DF60 /* MediaItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaItem.swift; sourceTree = "<group>"; };
 		1FFE8F833004092000B9DF60 /* Room.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Room.swift; sourceTree = "<group>"; };
+		297C811E30E645C70035907E /* SecondaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondaryButton.swift; sourceTree = "<group>"; };
 		29A60E7A30E5000A0006143D /* Participant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Participant.swift; sourceTree = "<group>"; };
 		29A60E7C30E500560006143D /* RoomLobbyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomLobbyScreen.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -146,6 +148,7 @@
 				1F7000143004100A00B9DF60 /* AppColors.swift */,
 				1F7000183004100C00B9DF60 /* PrimaryButton.swift */,
 				1F7000163004100B00B9DF60 /* AppBackground.swift */,
+				297C811E30E645C70035907E /* SecondaryButton.swift */,
 			);
 			path = DesignSystem;
 			sourceTree = "<group>";
@@ -315,6 +318,7 @@
 				29A60E7D30E500560006143D /* RoomLobbyScreen.swift in Sources */,
 				1FD28BEA2F7FA7A400FA92D8 /* JoinRoomScreen.swift in Sources */,
 				1F7000013004100000B9DF60 /* Genre.swift in Sources */,
+				297C811F30E645C70035907E /* SecondaryButton.swift in Sources */,
 				1F9591CD2F8C328D00CA90C1 /* FilterSection.swift in Sources */,
 				1FFE8F823004089A00B9DF60 /* MediaItem.swift in Sources */,
 				1F7000033004100100B9DF60 /* MediaFilters.swift in Sources */,
