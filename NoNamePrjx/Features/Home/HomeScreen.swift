@@ -30,13 +30,13 @@ struct HomeScreen: View {
                         NavigationLink {
                             FiltersScreen()
                         } label: {
-                            PrimaryButtonLabel(title: "Create room", systemImage: "plus")
+                            PrimaryButton(title: "Create room", systemImage: "plus")
                         }
 
                         NavigationLink {
                             JoinRoomScreen()
                         } label: {
-                            PrimaryButtonLabel(title: "Join room", systemImage: "person.2")
+                            PrimaryButton(title: "Join room", systemImage: "person.2")
                         }
                     }
                 }
