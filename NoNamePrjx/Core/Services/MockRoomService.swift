@@ -23,9 +23,9 @@ struct MockRoomService: RoomService {
         return Room(
             id: code,
             code: code,
-            creatorId: "mock-host",
+            creatorId: Participant.user1.id,
             guestId: userId,
-            status: .swiping,
+            status: .waiting,
             mediaIds: MockMediaService.items.map(\.id),
             createdAt: Date()
         )

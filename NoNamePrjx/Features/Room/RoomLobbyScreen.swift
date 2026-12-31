@@ -19,14 +19,13 @@ struct RoomLobbyScreen: View {
                     .padding(.horizontal, 32)
                 pickingStack
                 membersSection
-
                 Spacer()
                 if creatorId == currentUserId {
                     Button {} label: {
                         PrimaryButton(title: "Start voting", systemImage: "play.fill")
                             .padding(.horizontal)
+                            .padding(.bottom)
                     }
-
                 } else {
                     HStack(spacing: 8) {
                         ProgressView()
@@ -39,6 +38,7 @@ struct RoomLobbyScreen: View {
                     Button {} label: {
                         SecondaryButton(title: "Leave room", systemImage: "door.left.hand.open")
                             .padding(.horizontal)
+                            .padding(.bottom)
                     }
                 }
             }
@@ -55,7 +55,7 @@ struct RoomLobbyScreen: View {
             Text("\(participants.count)/4")
                 .font(.subheadline.bold())
                 .foregroundStyle(.white)
-        }.padding()
+        }
 
         ForEach(participants) { participant in
             HStack(spacing: 8) {
@@ -64,7 +64,6 @@ struct RoomLobbyScreen: View {
                     .foregroundStyle(.white)
                     .shadow(color: .gray, radius: 2)
                     .padding(.leading, 32)
-                    .padding(.vertical, 4)
 
                 if participant.id == creatorId {
                     Text("• Host")

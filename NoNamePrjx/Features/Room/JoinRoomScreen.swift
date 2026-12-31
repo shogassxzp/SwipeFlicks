@@ -4,6 +4,8 @@ struct JoinRoomScreen: View {
     @State private var code: String = ""
     @State private var isLoading: Bool = false
     @State private var errorMessage: String? = nil
+    @State private var joinedRoom: Room? = nil
+    private let currentUserId = Participant.user2.id
     @FocusState var isTextFieldFocused: Bool
     private var isCodeValid: Bool {
         code.count == 6 && containsOnlyAllowedCharacters(code)
@@ -56,8 +58,8 @@ struct JoinRoomScreen: View {
                     isLoading = true
                     Task { defer { isLoading = false }
                         do {
-                            let room = try await mockRoomService.joinRoom(code: code, userId: "guest_1")
-                            print(room.code, room.status.rawValue)
+                            let room = try await mockRoomService.joinRoom(code: code, userId: currentUserId)
+                            joinedRoom = room
                         } catch {
                             errorMessage = "Couldn't join the room. Check your connection and try again."
                             print("Ошибка поиска комнаты", error)
@@ -69,10 +71,15 @@ struct JoinRoomScreen: View {
                 .disabled(!isCodeValid || isLoading)
                 .opacity(isCodeValid ? 1 : 0.4)
                 .padding(.horizontal)
+                
             }
         }
         .navigationTitle("Join room")
         .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(item: $joinedRoom) { room in
+            RoomLobbyScreen(creatorId: room.creatorId, currentUserId: currentUserId, roomCode: room.code)
+            
+        }
     }
 
     private func clearText() {
