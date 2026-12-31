@@ -32,6 +32,7 @@
 		1FFE8F823004089A00B9DF60 /* MediaItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FFE8F813004089A00B9DF60 /* MediaItem.swift */; };
 		1FFE8F843004092000B9DF60 /* Room.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FFE8F833004092000B9DF60 /* Room.swift */; };
 		297C811F30E645C70035907E /* SecondaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 297C811E30E645C70035907E /* SecondaryButton.swift */; };
+		297C812130E657160035907E /* RoomCodeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 297C812030E657160035907E /* RoomCodeCard.swift */; };
 		29A60E7B30E5000A0006143D /* Participant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A60E7A30E5000A0006143D /* Participant.swift */; };
 		29A60E7D30E500560006143D /* RoomLobbyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A60E7C30E500560006143D /* RoomLobbyScreen.swift */; };
 /* End PBXBuildFile section */
@@ -63,6 +64,7 @@
 		1FFE8F813004089A00B9DF60 /* MediaItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaItem.swift; sourceTree = "<group>"; };
 		1FFE8F833004092000B9DF60 /* Room.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Room.swift; sourceTree = "<group>"; };
 		297C811E30E645C70035907E /* SecondaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondaryButton.swift; sourceTree = "<group>"; };
+		297C812030E657160035907E /* RoomCodeCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomCodeCard.swift; sourceTree = "<group>"; };
 		29A60E7A30E5000A0006143D /* Participant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Participant.swift; sourceTree = "<group>"; };
 		29A60E7C30E500560006143D /* RoomLobbyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomLobbyScreen.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -210,6 +212,7 @@
 			children = (
 				1FD28BE92F7FA7A300FA92D8 /* JoinRoomScreen.swift */,
 				29A60E7C30E500560006143D /* RoomLobbyScreen.swift */,
+				297C812030E657160035907E /* RoomCodeCard.swift */,
 			);
 			path = Room;
 			sourceTree = "<group>";
@@ -336,6 +339,7 @@
 				1F7000153004100A00B9DF60 /* AppColors.swift in Sources */,
 				1F9591772F8C2E9000CA90C1 /* FiltersScreen.swift in Sources */,
 				1F7000073004100300B9DF60 /* MediaService.swift in Sources */,
+				297C812130E657160035907E /* RoomCodeCard.swift in Sources */,
 				1F7000193004100C00B9DF60 /* PrimaryButton.swift in Sources */,
 				1FD28BE32F7FA3BA00FA92D8 /* NoNamePrjxApp.swift in Sources */,
 			);
