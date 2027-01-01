@@ -35,6 +35,7 @@
 		297C812130E657160035907E /* RoomCodeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 297C812030E657160035907E /* RoomCodeCard.swift */; };
 		29A60E7B30E5000A0006143D /* Participant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A60E7A30E5000A0006143D /* Participant.swift */; };
 		29A60E7D30E500560006143D /* RoomLobbyScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A60E7C30E500560006143D /* RoomLobbyScreen.swift */; };
+		29AE418030E77FE90013AFA2 /* AppToolBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29AE417F30E77FE90013AFA2 /* AppToolBar.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -67,6 +68,7 @@
 		297C812030E657160035907E /* RoomCodeCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomCodeCard.swift; sourceTree = "<group>"; };
 		29A60E7A30E5000A0006143D /* Participant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Participant.swift; sourceTree = "<group>"; };
 		29A60E7C30E500560006143D /* RoomLobbyScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomLobbyScreen.swift; sourceTree = "<group>"; };
+		29AE417F30E77FE90013AFA2 /* AppToolBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppToolBar.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -151,6 +153,7 @@
 				1F7000183004100C00B9DF60 /* PrimaryButton.swift */,
 				1F7000163004100B00B9DF60 /* AppBackground.swift */,
 				297C811E30E645C70035907E /* SecondaryButton.swift */,
+				29AE417F30E77FE90013AFA2 /* AppToolBar.swift */,
 			);
 			path = DesignSystem;
 			sourceTree = "<group>";
@@ -332,6 +335,7 @@
 				1F7000133004100900B9DF60 /* NetworkClient.swift in Sources */,
 				1FFE8F843004092000B9DF60 /* Room.swift in Sources */,
 				1F0D834B2F7FAFD5005F6CA6 /* MovieDetailsScreen.swift in Sources */,
+				29AE418030E77FE90013AFA2 /* AppToolBar.swift in Sources */,
 				1FFE8F803004086200B9DF60 /* MediaType.swift in Sources */,
 				1F70000B3004100500B9DF60 /* RoomService.swift in Sources */,
 				1F7000053004100200B9DF60 /* Vote.swift in Sources */,
