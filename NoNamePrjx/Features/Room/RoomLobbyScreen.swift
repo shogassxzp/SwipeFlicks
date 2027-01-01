@@ -2,7 +2,8 @@ import SwiftUI
 
 struct RoomLobbyScreen: View {
     @State var participants = [Participant.user1, Participant.user2, Participant.user3, Participant.user4]
-
+    @State var isShowingConfirmationDialog = false
+    @Environment(\.dismiss) var dismiss
     let creatorId: String
     let currentUserId: String
     let roomCode: String
@@ -32,15 +33,21 @@ struct RoomLobbyScreen: View {
                             .foregroundStyle(AppColors.secondaryText)
                     }
                     .padding()
-                    Button {} label: {
+                    Button {isShowingConfirmationDialog = true} label: {
                         SecondaryButton(title: "Leave room", systemImage: "door.left.hand.open")
                             .padding()
                     }
                 }
             }
         }
+        .alert("Leave room?", isPresented: $isShowingConfirmationDialog,) {
+            Button("Cancel", role: .cancel) { }
+            Button("Leave", role: .destructive) { dismiss() }
+        } message: {
+            Text("You’ll need to rejoin the room to vote.")
+        }
         .navigationTitle("Lobby")
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     @ViewBuilder
