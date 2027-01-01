@@ -33,21 +33,25 @@ struct RoomLobbyScreen: View {
                             .foregroundStyle(AppColors.secondaryText)
                     }
                     .padding()
-                    Button {isShowingConfirmationDialog = true} label: {
+                    Button { isShowingConfirmationDialog = true } label: {
                         SecondaryButton(title: "Leave room", systemImage: "door.left.hand.open")
                             .padding()
                     }
                 }
             }
         }
-        .alert("Leave room?", isPresented: $isShowingConfirmationDialog,) {
-            Button("Cancel", role: .cancel) { }
+        .alert("Leave room?", isPresented: $isShowingConfirmationDialog) {
+            Button("Cancel", role: .cancel) {}
             Button("Leave", role: .destructive) { dismiss() }
         } message: {
             Text("You’ll need to rejoin the room to vote.")
         }
-        .navigationTitle("Lobby")
+        .navigationBarBackButtonHidden(true)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            AppToolBar.BackButton { isShowingConfirmationDialog = true }
+            AppToolBar.Title(text: "Lobby")
+        }
     }
 
     @ViewBuilder
@@ -172,13 +176,17 @@ struct RoomLobbyScreen: View {
 #Preview {
     var user1 = Participant.user1
     var user2 = Participant.user2
-
-    RoomLobbyScreen(creatorId: user1.id, currentUserId: user1.id, roomCode: "ABC222")
+    NavigationStack {
+        RoomLobbyScreen(creatorId: user1.id, currentUserId: user1.id, roomCode: "ABC222")
+            .navigationBarTitleDisplayMode(.inline)
+    }
 }
 
 #Preview {
     var user1 = Participant.user1
     var user2 = Participant.user2
-
-    RoomLobbyScreen(creatorId: user1.id, currentUserId: user2.id, roomCode: "ZX98QP")
+    NavigationStack {
+        RoomLobbyScreen(creatorId: user1.id, currentUserId: user2.id, roomCode: "ZX98QP")
+            .navigationBarTitleDisplayMode(.inline)
+    }
 }
