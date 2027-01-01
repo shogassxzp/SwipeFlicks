@@ -10,21 +10,18 @@ struct RoomLobbyScreen: View {
     var body: some View {
         AppBackground {
             VStack(spacing: 12) {
-                Text("Lobby")
-                    .font(.largeTitle.bold())
-                    .foregroundStyle(.white)
-                    .shadow(color: .gray, radius: 2)
-                    .padding(.bottom)
-                RoomCodeCard(roomCode: roomCode)
-                    .padding(.horizontal, 32)
-                pickingStack
-                membersSection
-                Spacer()
+                ScrollView {
+                    RoomCodeCard(roomCode: roomCode)
+                        .padding(.horizontal, 32)
+                    pickingStack
+                    membersSection
+                }
+                .scrollIndicators(.hidden)
+
                 if creatorId == currentUserId {
                     Button {} label: {
                         PrimaryButton(title: "Start voting", systemImage: "play.fill")
-                            .padding(.horizontal)
-                            .padding(.bottom)
+                            .padding()
                     }
                 } else {
                     HStack(spacing: 8) {
@@ -37,12 +34,13 @@ struct RoomLobbyScreen: View {
                     .padding()
                     Button {} label: {
                         SecondaryButton(title: "Leave room", systemImage: "door.left.hand.open")
-                            .padding(.horizontal)
-                            .padding(.bottom)
+                            .padding()
                     }
                 }
             }
         }
+        .navigationTitle("Lobby")
+        .navigationBarTitleDisplayMode(.large)
     }
 
     @ViewBuilder

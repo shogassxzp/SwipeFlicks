@@ -9,7 +9,7 @@ struct RoomCodeCard: View {
         VStack(alignment: .center, spacing: 16) {
             Text("Room code")
                 .foregroundStyle(AppColors.secondaryText)
-            HStack(spacing: 16) {
+            HStack {
                 Spacer()
                 Text(roomCode)
                     .font(.system(.title2, design: .monospaced, weight: .semibold))
